@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olive Lablah | Entrepreneur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for executive elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            800: '#1e242b',
+                            900: '#14181d',
+                            950: '#0d1014',
+                        },
+                        gold: {
+                            400: '#e5b95c',
+                            500: '#d4a039',
+                            600: '#b88424',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scroll reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast animation */
+        #toast {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500/20 selection:text-charcoal-900">
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-charcoal-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-charcoal-950 font-serif font-bold text-xl shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        OL
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-serif font-semibold text-lg tracking-wide leading-tight">Olive Lablah</span>
+                        <span class="text-gold-400 text-[10px] font-medium uppercase tracking-[0.2em]">Entrepreneur</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#about" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">About</a>
+                    <a href="#ventures" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Ventures</a>
+                    <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors">Skills</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-gold-500 hover:bg-gold-400 text-charcoal-950 text-sm font-semibold transition-all shadow-lg shadow-gold-500/20">
+                        Get in Touch
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400 transition-colors">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400 transition-colors">About</a>
+            <a href="#ventures" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400 transition-colors">Ventures</a>
+            <a href="#skills" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400 transition-colors">Skills</a>
+            <a href="#contact" class="mobile-link block mt-4 px-4 py-3 rounded-xl text-center text-base font-semibold bg-gold-500 text-charcoal-950 hover:bg-gold-400 transition-colors">Get in Touch</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-charcoal-950 text-white">
+        <!-- Subtle Background Accent Glows -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-slate-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 space-y-6 reveal active">
+                    <!-- Location Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gold-400 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Matadi, Monrovia, Liberia</span>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight leading-[1.15]">
+                        Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-200 to-gold-500">Olive Lablah</span>
+                    </h1>
+
+                    <!-- Tagline -->
+                    <p class="text-xl sm:text-2xl text-slate-300 font-light">
+                        Visionary <strong class="font-semibold text-white">Entrepreneur</strong> &amp; Business Leader
+                    </p>
+
+                    <!-- Brief Intro -->
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+                        Building sustainable ventures, empowering communities across Matadi and Greater Monrovia, and turning bold ideas into lasting economic impact through strategic leadership and innovation.
+                    </p>
+
+                    <!-- Call to Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#ventures" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 font-semibold text-base transition-all shadow-lg shadow-gold-500/20 hover:-translate-y-0.5">
+                            Explore My Work
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base transition-all hover:-translate-y-0.5">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <!-- Quick Direct Contact Info -->
+                    <div class="pt-6 flex flex-wrap items-center gap-6 text-sm text-slate-400 border-t border-white/10">
+                        <a href="tel:0772275659" class="flex items-center gap-2 hover:text-gold-400 transition-colors">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-gold-400"></i>
+                            <span>0772275659</span>
+                        </a>
+                        <a href="https://wa.me/231772275659" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-emerald-400 transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="lg:col-span-5 flex justify-center reveal active">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-gold-500/40 to-transparent rounded-3xl blur opacity-40"></div>
+                        <div class="relative bg-charcoal-900 border border-white/10 rounded-3xl p-8 shadow-2xl">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-charcoal-950 font-serif font-bold text-4xl shadow-xl mb-6">
+                                OL
+                            </div>
+                            <h2 class="text-2xl font-serif font-semibold text-white mb-1">Olive Lablah</h2>
+                            <p class="text-gold-400 text-sm font-medium uppercase tracking-widest mb-6">Founder &amp; Entrepreneur</p>
+                            
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
+                                    <div class="p-2.5 rounded-xl bg-gold-500/10 text-gold-400">
+                                        <i data-lucide="compass" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Base of Operations</p>
+                                        <p class="text-sm font-medium text-white">Matadi, Monrovia</p>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/5 border border-white/5 flex items-center gap-4">
+                                    <div class="p-2.5 rounded-xl bg-gold-500/10 text-gold-400">
+                                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Primary Focus</p>
+                                        <p class="text-sm font-medium text-white">Business Growth &amp; Impact</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Visual Statement -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-3xl bg-charcoal-950 p-8 sm:p-10 text-white shadow-xl overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                        <i data-lucide="quote" class="w-10 h-10 text-gold-400/80 mb-6"></i>
+                        <blockquote class="text-xl sm:text-2xl font-serif leading-relaxed mb-8">
+                            "True entrepreneurship is about identifying real needs in our community and creating lasting value with integrity, resilience, and vision."
+                        </blockquote>
+                        <div class="flex items-center gap-4 pt-6 border-t border-white/10">
+                            <div class="w-12 h-12 rounded-full bg-gold-500/20 flex items-center justify-center text-gold-400 font-serif font-bold text-lg">
+                                OL
+                            </div>
+                            <div>
+                                <div class="font-semibold text-white">Olive Lablah</div>
+                                <div class="text-xs text-gold-400 uppercase tracking-wider">Matadi, Liberia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Narrative -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm uppercase tracking-widest">
+                        <span class="w-8 h-[2px] bg-gold-500"></span>
+                        <span>About Me</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900">
+                        Driving Growth &amp; Opportunity from Matadi to Beyond
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        I am <strong>Olive Lablah</strong>, a dedicated entrepreneur based in <strong>Matadi, Monrovia</strong>. My journey is rooted in a passion for building practical, sustainable businesses that solve everyday challenges while creating meaningful opportunities for others.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        With a hands-on approach to leadership and operations, I combine local market understanding with strategic planning to guide projects from initial concept to successful execution. I believe in strong partnerships, disciplined execution, and giving back to the community that inspires my work every day.
+                    </p>
+
+                    <!-- Highlights Grid -->
+                    <div class="grid sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-2xl font-serif font-bold text-charcoal-900 mb-1">Vision</div>
+                            <p class="text-sm text-slate-500">Forward-thinking business concepts built for growth.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-2xl font-serif font-bold text-charcoal-900 mb-1">Integrity</div>
+                            <p class="text-sm text-slate-500">Trustworthy partnerships and transparent leadership.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-2xl font-serif font-bold text-charcoal-900 mb-1">Impact</div>
+                            <p class="text-sm text-slate-500">Committed to uplifting Matadi and local enterprise.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventures / Projects Section -->
+    <section id="ventures" class="py-20 md:py-28 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <div class="inline-flex items-center justify-center gap-2 text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3">
+                    <span class="w-6 h-[2px] bg-gold-500"></span>
+                    <span>Ventures &amp; Initiatives</span>
+                    <span class="w-6 h-[2px] bg-gold-500"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900 mb-4">
+                    Selected Work &amp; Projects
+                </h2>
+                <p class="text-slate-600">
+                    Explore key initiatives across business, community development, and consulting. (Customize these cards anytime with your latest projects.)
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal">
+                <button class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-charcoal-900 text-white shadow-md" data-filter="all">
+                    All
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="business">
+                    Business
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="community">
+                    Community
+                </button>
+                <button class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200" data-filter="consulting">
+                    Consulting
+                </button>
+            </div>
+
+            <!-- Ventures Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="ventures-grid">
+                <!-- Card 1: Business -->
+                <article class="venture-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-category="business">
+                    <div class="h-48 bg-charcoal-900 relative overflow-hidden flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold-500/20 to-transparent"></div>
+                        <i data-lucide="shopping-bag" class="w-16 h-16 text-gold-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider border border-gold-500/30">
+                            Business
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-serif font-bold text-charcoal-900 mb-2 group-hover:text-gold-600 transition-colors">
+                            Local Trade &amp; Distribution
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                            Developing reliable supply and retail channels connecting quality goods with consumers across Matadi and surrounding Monrovia neighborhoods.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                            <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i> Matadi</span>
+                            <span class="text-gold-600 font-semibold">Active Venture</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Community -->
+                <article class="venture-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-category="community">
+                    <div class="h-48 bg-charcoal-800 relative overflow-hidden flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-transparent"></div>
+                        <i data-lucide="users" class="w-16 h-16 text-gold-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold uppercase tracking-wider border border-white/20">
+                            Community
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-serif font-bold text-charcoal-900 mb-2 group-hover:text-gold-600 transition-colors">
+                            Matadi Youth &amp; Enterprise Network
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                            Mentoring aspiring local entrepreneurs with practical guidance on starting small businesses, managing cash flow, and building customer trust.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                            <span class="flex items-center gap-1.5"><i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-gold-500"></i> Impact</span>
+                            <span class="text-gold-600 font-semibold">Ongoing</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Consulting -->
+                <article class="venture-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col reveal" data-category="consulting">
+                    <div class="h-48 bg-charcoal-950 relative overflow-hidden flex items-center justify-center p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gold-500/25 to-transparent"></div>
+                        <i data-lucide="briefcase" class="w-16 h-16 text-gold-400/90 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider border border-gold-500/30">
+                            Consulting
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-serif font-bold text-charcoal-900 mb-2 group-hover:text-gold-600 transition-colors">
+                            Small Business Advisory
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                            Partnering with founders and small teams to streamline daily operations, improve sales strategies, and unlock sustainable profitability.
+                        </p>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                            <span class="flex items-center gap-1.5"><i data-lucide="line-chart" class="w-3.5 h-3.5 text-gold-500"></i> Strategy</span>
+                            <span class="text-gold-600 font-semibold">Available</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Strengths / Skills Section -->
+    <section id="skills" class="py-20 md:py-28 bg-white border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center justify-center gap-2 text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3">
+                    <span class="w-6 h-[2px] bg-gold-500"></span>
+                    <span>Expertise</span>
+                    <span class="w-6 h-[2px] bg-gold-500"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900 mb-4">
+                    Core Entrepreneurial Strengths
+                </h2>
+                <p class="text-slate-600">
+                    The foundational pillars I bring to every business venture, partnership, and leadership role.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-charcoal-950 hover:border-charcoal-900 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 group-hover:bg-gold-500 group-hover:text-charcoal-950 flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors">
+                        Business Strategy
+                    </h3>
+                    <p class="text-slate-600 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">
+                        Spotting market opportunities, setting clear goals, and creating practical roadmaps for long-term success.
+                    </p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-charcoal-950 hover:border-charcoal-900 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 group-hover:bg-gold-500 group-hover:text-charcoal-950 flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="crown" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors">
+                        Leadership
+                    </h3>
+                    <p class="text-slate-600 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">
+                        Inspiring teams, building accountability, and leading with confidence through every stage of business growth.
+                    </p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-charcoal-950 hover:border-charcoal-900 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 group-hover:bg-gold-500 group-hover:text-charcoal-950 flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="settings" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors">
+                        Operations
+                    </h3>
+                    <p class="text-slate-600 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">
+                        Managing resources, coordinating vendors, and ensuring smooth, reliable day-to-day business execution.
+                    </p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-200/70 hover:bg-charcoal-950 hover:border-charcoal-900 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-xl reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 group-hover:bg-gold-500 group-hover:text-charcoal-950 flex items-center justify-center mb-6 transition-colors">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-serif font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors">
+                        Growth &amp; Sales
+                    </h3>
+                    <p class="text-slate-600 group-hover:text-slate-400 text-sm leading-relaxed transition-colors">
+                        Expanding customer relationships, negotiating smart deals, and driving steady revenue expansion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-28 bg-charcoal-950 text-white relative overflow-hidden">
+        <!-- Subtle background glow -->
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Left Column: Direct Contact Details -->
+                <div class="lg:col-span-5 space-y-8 reveal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-gold-400 font-semibold text-sm uppercase tracking-widest mb-3">
+                            <span class="w-8 h-[2px] bg-gold-500"></span>
+                            <span>Contact</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-bold mb-4">
+                            Let's Build Something Great Together
+                        </h2>
+                        <p class="text-slate-400 leading-relaxed">
+                            Open to business partnerships, entrepreneurial collaborations, and advisory opportunities in Matadi, Monrovia, and beyond.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Phone Card with Copy Button -->
+                        <div class="p-6 rounded-2xl bg-charcoal-900 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 uppercase tracking-wider">Direct Phone</p>
+                                        <a href="tel:0772275659" class="text-xl font-semibold text-white hover:text-gold-400 transition-colors">
+                                            0772275659
+                                        </a>
+                                    </div>
+                                </div>
+                                <button id="copy-phone-btn" type="button" title="Copy phone number" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-gold-500 hover:text-charcoal-950 text-slate-300 text-xs font-semibold border border-white/10 transition-all">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                                <a href="tel:0772275659" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 text-sm font-semibold transition-colors">
+                                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                                    Call Now
+                                </a>
+                                <a href="https://wa.me/231772275659" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 text-sm font-semibold transition-colors">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="p-6 rounded-2xl bg-charcoal-900 border border-white/10 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider">Location</p>
+                                <p class="text-lg font-semibold text-white">Matadi, Monrovia, Liberia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Contact Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="bg-charcoal-900 border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6" novalidate>
+                        <h3 class="text-2xl font-serif font-bold text-white mb-2">Send a Message</h3>
+                        <p class="text-sm text-slate-400 mb-6">Leave your details below and I will get back to you promptly.</p>
+
+                        <!-- Form Feedback Message Box -->
+                        <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Your full name" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="e.g. 0770000000" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-slate-300 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Business inquiry, partnership, etc."
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message *</label>
+                            <textarea id="message" name="message" rows="4" placeholder="How can we work together?" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal-950 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 font-semibold text-base flex items-center justify-center gap-2 transition-all shadow-lg shadow-gold-500/20 hover:-translate-y-0.5">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal-950 border-t border-white/10 py-10 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center font-serif font-bold text-sm">
+                    OL
+                </div>
+                <span>&copy; <span id="current-year"></span> <strong class="text-white">Olive Lablah</strong>. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-500"></i>
+                    Matadi, Monrovia
+                </span>
+                <a href="tel:0772275659" class="hover:text-gold-400 transition-colors">0772275659</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Copy Phone -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-charcoal-900 text-white border border-gold-500/40 shadow-2xl">
+        <div class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </div>
+        <span class="text-sm font-medium">Phone number <strong>0772275659</strong> copied!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Ventures Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const ventureCards = document.querySelectorAll('.venture-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active tab styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-charcoal-900', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                btn.classList.add('bg-charcoal-900', 'text-white', 'shadow-md');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                ventureCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filterValue === 'all' || category === filterValue) {
+                        card.classList.remove('hidden');
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            card.classList.add('hidden');
+                        }, 200);
+                    }
+                });
+            });
+        });
+
+        // One-click Copy Phone Number with Toast Notification (iFrame-safe fallback)
+        const copyPhoneBtn = document.getElementById('copy-phone-btn');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function showToast() {
+            clearTimeout(toastTimeout);
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        copyPhoneBtn.addEventListener('click', () => {
+            const phoneNumber = '0772275659';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = phoneNumber;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Client-side Contact Form Validation & Confirmation
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            formFeedback.classList.remove('hidden', 'bg-red-500/15', 'text-red-300', 'border-red-500/30', 'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+            formFeedback.classList.add('border');
+
+            if (!name || !phone || !message) {
+                formFeedback.classList.add('bg-red-500/15', 'text-red-300', 'border-red-500/30');
+                formFeedback.textContent = 'Please fill in your name, phone number, and message.';
+                return;
+            }
+
+            if (phone.length < 7) {
+                formFeedback.classList.add('bg-red-500/15', 'text-red-300', 'border-red-500/30');
+                formFeedback.textContent = 'Please enter a valid phone number.';
+                return;
+            }
+
+            // Success confirmation
+            formFeedback.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30');
+            formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your message has been received. Olive Lablah will contact you at <strong>${phone}</strong> soon.`;
+            contactForm.reset();
+        });
+
+        // Smooth Scroll Reveal using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
